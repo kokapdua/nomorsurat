@@ -28,7 +28,7 @@
     .pop-in { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
   </style>
 </head>
-<body class="min-h-screen transition-colors duration-300 bg-[#F2F2F7] text-[#1C1C1E] dark:bg-[#000000] dark:text-[#F5F5F7] py-6 px-4">
+<body class="min-h-screen flex flex-col transition-colors duration-300 bg-[#F2F2F7] text-[#1C1C1E] dark:bg-[#000000] dark:text-[#F5F5F7] py-6 px-4">
 
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
     <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-blue-500/15 dark:bg-blue-600/20 blur-3xl"></div>
@@ -36,7 +36,7 @@
     <div class="absolute -bottom-32 left-1/4 w-96 h-96 rounded-full bg-emerald-500/10 dark:bg-cyan-500/10 blur-3xl"></div>
   </div>
 
-  <div class="max-w-3xl mx-auto space-y-5">
+  <div class="flex-1 w-full max-w-3xl mx-auto space-y-5">
 
     <!-- Header & Theme Switch -->
     <div class="flex items-center justify-between px-1 gap-3">
@@ -177,6 +177,13 @@
     </div>
 
   </div>
+
+  <!-- Watermark Pencipta -->
+  <footer class="w-full max-w-3xl mx-auto pt-8 pb-2 text-center select-none pointer-events-none">
+    <p class="text-[11px] tracking-[0.18em] uppercase text-slate-400/80 dark:text-[#636366]/80">
+      Created by <span class="font-semibold text-slate-500/90 dark:text-[#8E8E93]/90">@devtavn</span>
+    </p>
+  </footer>
 
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbzBs_u4RAOQ5KaVnx3Oyo-nskIMH3Eu8KW8XwowdCk6Poa-Xn_CWaIgmhbgPHhNkxnWwA/exec';
