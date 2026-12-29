@@ -6,9 +6,7 @@
   <title>Penomoran Surat</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = {
-      darkMode: 'class'
-    };
+    tailwind.config = { darkMode: 'class' };
   </script>
   <style>
     body {
@@ -19,28 +17,19 @@
       backdrop-filter: blur(22px) saturate(160%);
       -webkit-backdrop-filter: blur(22px) saturate(160%);
     }
-    .ios-toggle-track {
-      transition: background-color 0.25s ease;
-    }
-    .ios-toggle-thumb {
-      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .dark .ios-toggle-thumb {
-      transform: translateX(20px);
-    }
+    .ios-toggle-track { transition: background-color 0.25s ease; }
+    .ios-toggle-thumb { transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .dark .ios-toggle-thumb { transform: translateX(20px); }
     @keyframes popIn {
       0% { transform: scale(0.6); opacity: 0; }
       70% { transform: scale(1.08); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
-    .pop-in {
-      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
+    .pop-in { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
   </style>
 </head>
 <body class="min-h-screen transition-colors duration-300 bg-[#F2F2F7] text-[#1C1C1E] dark:bg-[#000000] dark:text-[#F5F5F7] py-6 px-4">
 
-  <!-- Latar gradasi halus ala iOS Wallpaper -->
   <div class="fixed inset-0 -z-10 pointer-events-none overflow-hidden">
     <div class="absolute -top-32 -left-32 w-96 h-96 rounded-full bg-blue-500/15 dark:bg-blue-600/20 blur-3xl"></div>
     <div class="absolute top-1/3 -right-32 w-96 h-96 rounded-full bg-indigo-500/15 dark:bg-indigo-600/20 blur-3xl"></div>
@@ -50,127 +39,140 @@
   <div class="max-w-3xl mx-auto space-y-5">
 
     <!-- Header & Theme Switch -->
-    <div class="flex items-center justify-between px-1">
+    <div class="flex items-center justify-between px-1 gap-3">
       <div>
         <h1 class="text-2xl md:text-3xl font-bold tracking-tight">Penomoran Surat</h1>
         <p class="text-xs md:text-sm text-slate-500 dark:text-[#8E8E93] mt-0.5">
-          Sheet <span class="font-semibold text-slate-700 dark:text-[#D1D1D6]">NO SURAT</span> · Nomor otomatis kolom I7+
+          Sheet <span class="font-semibold text-slate-700 dark:text-[#D1D1D6]">NO SURAT</span> · Auth <span class="font-semibold text-slate-700 dark:text-[#D1D1D6]">DATA!D2:E</span>
         </p>
       </div>
 
-      <!-- Tombol Toggle Gelap / Terang ala iOS -->
-      <button type="button" id="themeToggle" onclick="toggleTheme()" aria-label="Ubah tema"
-        class="flex items-center gap-2.5 px-3 py-2 rounded-full ios-card bg-white/70 dark:bg-[#1C1C1E]/80 border border-black/5 dark:border-white/10 shadow-sm">
-        <span id="themeLabel" class="text-xs font-medium text-slate-700 dark:text-[#D1D1D6]">Gelap</span>
-        <span class="ios-toggle-track relative inline-flex h-6 w-11 items-center rounded-full bg-slate-300 dark:bg-[#34C759] p-0.5">
-          <span class="ios-toggle-thumb inline-block h-5 w-5 rounded-full bg-white shadow-md"></span>
-        </span>
-      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" id="btnLogout" onclick="logout()"
+          class="hidden px-3.5 py-2 rounded-full text-xs font-semibold bg-[#FF3B30]/15 text-[#FF453A] hover:opacity-85 transition">
+          Keluar
+        </button>
+        <button type="button" id="themeToggle" onclick="toggleTheme()" aria-label="Ubah tema"
+          class="flex items-center gap-2.5 px-3 py-2 rounded-full ios-card bg-white/70 dark:bg-[#1C1C1E]/80 border border-black/5 dark:border-white/10 shadow-sm">
+          <span id="themeLabel" class="text-xs font-medium text-slate-700 dark:text-[#D1D1D6]">Gelap</span>
+          <span class="ios-toggle-track relative inline-flex h-6 w-11 items-center rounded-full bg-slate-300 dark:bg-[#34C759] p-0.5">
+            <span class="ios-toggle-thumb inline-block h-5 w-5 rounded-full bg-white shadow-md"></span>
+          </span>
+        </button>
+      </div>
     </div>
 
-    <!-- Card Form ala iOS Grouped Table -->
-    <div class="ios-card rounded-[24px] bg-white/80 dark:bg-[#1C1C1E]/85 border border-black/5 dark:border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.6)] p-5 md:p-7">
+    <!-- Form Login -->
+    <div id="loginBox" class="max-w-md mx-auto ios-card rounded-[24px] bg-white/80 dark:bg-[#1C1C1E]/85 border border-black/5 dark:border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.6)] p-6 md:p-7">
+      <div class="text-center mb-5">
+        <h2 class="text-xl font-bold tracking-tight">Masuk</h2>
+        <p class="text-xs text-slate-500 dark:text-[#8E8E93] mt-1">Gunakan User & Password dari sheet DATA</p>
+      </div>
 
-      <form id="formSurat" class="space-y-4">
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93] mb-1.5 ml-1">
-              Tanggal Surat
-            </label>
-            <input type="date" id="tanggal" required
-              class="w-full rounded-[14px] px-4 py-3 text-[15px] bg-[#F2F2F7] dark:bg-[#2C2C2E] border border-transparent focus:border-[#0A84FF] focus:bg-white dark:focus:bg-[#3A3A3C] focus:outline-none transition">
-          </div>
-
-          <div>
-            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93] mb-1.5 ml-1">
-              Kategori Surat
-            </label>
-            <select id="kategori" required
-              class="w-full rounded-[14px] px-4 py-3 text-[15px] bg-[#F2F2F7] dark:bg-[#2C2C2E] border border-transparent focus:border-[#0A84FF] focus:bg-white dark:focus:bg-[#3A3A3C] focus:outline-none transition">
-              <option value="" disabled selected>Pilih kategori...</option>
-              <option value="Undangan / Umum">Undangan / Umum</option>
-              <option value="Pelayanan Kesehatan">Pelayanan Kesehatan</option>
-              <option value="Kepegawaian">Kepegawaian</option>
-              <option value="Keuangan">Keuangan</option>
-            </select>
-          </div>
-        </div>
-
+      <form id="formLogin" class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93] mb-1.5 ml-1">
-            Perihal / Keperluan
-          </label>
-          <textarea id="perihal" rows="3" required placeholder="Contoh: Undangan Rapat Koordinasi Bulanan"
-            class="w-full rounded-[14px] px-4 py-3 text-[15px] bg-[#F2F2F7] dark:bg-[#2C2C2E] border border-transparent focus:border-[#0A84FF] focus:bg-white dark:focus:bg-[#3A3A3C] focus:outline-none transition resize-none"></textarea>
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93] mb-1.5 ml-1">User</label>
+          <input type="text" id="username" required autocomplete="username" placeholder="Masukkan user"
+            class="w-full rounded-[14px] px-4 py-3 text-[15px] bg-[#F2F2F7] dark:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#0A84FF]">
         </div>
-
         <div>
-          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93] mb-1.5 ml-1">
-            Pemohon
-          </label>
-          <input type="text" id="pemohon" required placeholder="Nama lengkap pemohon"
-            class="w-full rounded-[14px] px-4 py-3 text-[15px] bg-[#F2F2F7] dark:bg-[#2C2C2E] border border-transparent focus:border-[#0A84FF] focus:bg-white dark:focus:bg-[#3A3A3C] focus:outline-none transition">
+          <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93] mb-1.5 ml-1">Password</label>
+          <input type="password" id="password" required autocomplete="current-password" placeholder="Masukkan password"
+            class="w-full rounded-[14px] px-4 py-3 text-[15px] bg-[#F2F2F7] dark:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#0A84FF]">
         </div>
-
-        <button type="submit" id="btnSubmit"
-          class="w-full mt-2 bg-[#007AFF] dark:bg-[#0A84FF] hover:opacity-90 active:scale-[0.985] text-white font-semibold text-[16px] py-3.5 rounded-[16px] shadow-md shadow-blue-500/25 transition disabled:opacity-50">
-          Simpan & Ambil Nomor Surat
+        <button type="submit" id="btnLogin"
+          class="w-full bg-[#007AFF] dark:bg-[#0A84FF] hover:opacity-90 active:scale-[0.985] text-white font-semibold text-[15px] py-3.5 rounded-[16px] shadow-md shadow-blue-500/25 transition disabled:opacity-50">
+          Masuk
         </button>
       </form>
 
-      <!-- Kotak Hasil Nomor -->
-      <div id="hasilBox" class="hidden pop-in text-center py-4">
-        <div class="mx-auto w-14 h-14 rounded-full bg-[#34C759]/15 flex items-center justify-center mb-3">
-          <svg class="w-8 h-8 text-[#34C759]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-          </svg>
-        </div>
-        <p class="text-xs font-semibold uppercase tracking-wider text-[#34C759]">
-          Nomor Surat Berhasil Dibuat · Baris <span id="barisOutput">-</span>
-        </p>
-        <div id="nomorOutput"
-          class="mt-2 py-3 px-4 rounded-[14px] bg-[#F2F2F7] dark:bg-[#2C2C2E] text-xl md:text-2xl font-bold tracking-tight break-all select-all">
-        </div>
-        <div class="mt-5 flex flex-wrap justify-center gap-3">
-          <button type="button" onclick="salinNomor()" id="btnSalin"
-            class="px-5 py-2.5 text-sm font-semibold bg-[#34C759] hover:opacity-90 active:scale-95 text-white rounded-full transition shadow-sm">
-            Salin Nomor
-          </button>
-          <button type="button" onclick="resetForm()"
-            class="px-5 py-2.5 text-sm font-semibold bg-[#E5E5EA] dark:bg-[#3A3A3C] hover:opacity-90 active:scale-95 rounded-full transition">
-            Input Baru
-          </button>
-        </div>
-      </div>
-
-      <!-- Error -->
-      <div id="errorBox" class="hidden mt-4 p-3.5 rounded-[14px] bg-[#FF3B30]/10 border border-[#FF3B30]/25 text-[#FF3B30] dark:text-[#FF453A] text-sm text-center font-medium"></div>
+      <div id="loginError" class="hidden mt-4 p-3 rounded-[14px] bg-[#FF3B30]/10 border border-[#FF3B30]/25 text-[#FF453A] text-sm text-center font-medium"></div>
     </div>
 
-    <!-- Riwayat Terakhir -->
-    <div class="ios-card rounded-[24px] bg-white/80 dark:bg-[#1C1C1E]/85 border border-black/5 dark:border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.6)] p-5 md:p-6">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-[17px] font-semibold tracking-tight">10 Nomor Surat Terakhir</h2>
-        <button type="button" onclick="muatRiwayat()"
-          class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#007AFF]/10 dark:bg-[#0A84FF]/20 text-[#007AFF] dark:text-[#0A84FF] hover:opacity-80 active:scale-95 transition">
-          Refresh
-        </button>
+    <!-- Konten Utama -->
+    <div id="appContent" class="hidden space-y-5">
+      <div class="flex items-center justify-between px-4 py-2.5 rounded-[16px] ios-card bg-white/70 dark:bg-[#1C1C1E]/75 border border-black/5 dark:border-white/10 text-xs">
+        <span class="text-slate-500 dark:text-[#8E8E93]">User aktif:</span>
+        <span id="userLabel" class="font-semibold text-[#0A84FF]"></span>
       </div>
-      <div class="overflow-x-auto">
-        <table class="w-full text-sm text-left border-collapse">
-          <thead>
-            <tr class="border-b border-black/5 dark:border-white/10 text-xs uppercase tracking-wider text-slate-500 dark:text-[#8E8E93]">
-              <th class="py-2.5 pr-3 font-semibold">Nomor Surat</th>
-              <th class="py-2.5 px-3 font-semibold">Tanggal</th>
-              <th class="py-2.5 px-3 font-semibold">Kategori</th>
-              <th class="py-2.5 px-3 font-semibold">Perihal</th>
-              <th class="py-2.5 pl-3 font-semibold">Pemohon</th>
-            </tr>
-          </thead>
-          <tbody id="riwayatBody" class="divide-y divide-black/5 dark:divide-white/5">
-            <tr><td colspan="5" class="py-6 text-center text-slate-400 dark:text-[#636366]">Memuat data...</td></tr>
-          </tbody>
-        </table>
+
+      <div class="ios-card rounded-[24px] bg-white/80 dark:bg-[#1C1C1E]/85 border border-black/5 dark:border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.06)] dark:shadow-[0_12px_40px_rgba(0,0,0,0.6)] p-5 md:p-7">
+        <form id="formSurat" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93] mb-1.5 ml-1">Tanggal Surat</label>
+              <input type="date" id="tanggal" required
+                class="w-full rounded-[14px] px-4 py-3 text-[15px] bg-[#F2F2F7] dark:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#0A84FF]">
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93] mb-1.5 ml-1">Kategori Surat</label>
+              <select id="kategori" required
+                class="w-full rounded-[14px] px-4 py-3 text-[15px] bg-[#F2F2F7] dark:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#0A84FF]">
+                <option value="" disabled selected>Pilih kategori...</option>
+                <option value="Undangan / Umum">Undangan / Umum</option>
+                <option value="Pelayanan Kesehatan">Pelayanan Kesehatan</option>
+                <option value="Kepegawaian">Kepegawaian</option>
+                <option value="Keuangan">Keuangan</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93] mb-1.5 ml-1">Perihal / Keperluan</label>
+            <textarea id="perihal" rows="3" required placeholder="Contoh: Undangan Rapat Koordinasi Bulanan"
+              class="w-full rounded-[14px] px-4 py-3 text-[15px] bg-[#F2F2F7] dark:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#0A84FF] resize-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-[#8E8E93] mb-1.5 ml-1">Pemohon</label>
+            <input type="text" id="pemohon" required placeholder="Nama lengkap pemohon"
+              class="w-full rounded-[14px] px-4 py-3 text-[15px] bg-[#F2F2F7] dark:bg-[#2C2C2E] focus:outline-none focus:ring-2 focus:ring-[#0A84FF]">
+          </div>
+
+          <button type="submit" id="btnSubmit"
+            class="w-full mt-2 bg-[#007AFF] dark:bg-[#0A84FF] hover:opacity-90 active:scale-[0.985] text-white font-semibold text-[16px] py-3.5 rounded-[16px] shadow-md shadow-blue-500/25 transition disabled:opacity-50">
+            Simpan & Ambil Nomor Surat
+          </button>
+        </form>
+
+        <div id="hasilBox" class="hidden pop-in text-center py-4">
+          <div class="mx-auto w-14 h-14 rounded-full bg-[#34C759]/15 flex items-center justify-center mb-3">
+            <svg class="w-8 h-8 text-[#34C759]" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+            </svg>
+          </div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-[#34C759]">Nomor Surat Berhasil Dibuat · Baris <span id="barisOutput">-</span></p>
+          <div id="nomorOutput" class="mt-2 py-3 px-4 rounded-[14px] bg-[#F2F2F7] dark:bg-[#2C2C2E] text-xl md:text-2xl font-bold break-all select-all"></div>
+          <div class="mt-5 flex flex-wrap justify-center gap-3">
+            <button type="button" onclick="salinNomor()" id="btnSalin" class="px-5 py-2.5 text-sm font-semibold bg-[#34C759] text-white rounded-full">Salin Nomor</button>
+            <button type="button" onclick="resetForm()" class="px-5 py-2.5 text-sm font-semibold bg-[#E5E5EA] dark:bg-[#3A3A3C] rounded-full">Input Baru</button>
+          </div>
+        </div>
+
+        <div id="errorBox" class="hidden mt-4 p-3.5 rounded-[14px] bg-[#FF3B30]/10 border border-[#FF3B30]/25 text-[#FF453A] text-sm text-center font-medium"></div>
+      </div>
+
+      <div class="ios-card rounded-[24px] bg-white/80 dark:bg-[#1C1C1E]/85 border border-black/5 dark:border-white/10 p-5 md:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="text-[17px] font-semibold tracking-tight">10 Nomor Surat Terakhir</h2>
+          <button type="button" onclick="muatRiwayat()" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-[#0A84FF]/20 text-[#0A84FF]">Refresh</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left border-collapse">
+            <thead>
+              <tr class="border-b border-black/5 dark:border-white/10 text-xs uppercase tracking-wider text-slate-500 dark:text-[#8E8E93]">
+                <th class="py-2.5 pr-3 font-semibold">Nomor Surat</th>
+                <th class="py-2.5 px-3 font-semibold">Tanggal</th>
+                <th class="py-2.5 px-3 font-semibold">Kategori</th>
+                <th class="py-2.5 px-3 font-semibold">Perihal</th>
+                <th class="py-2.5 pl-3 font-semibold">Pemohon</th>
+              </tr>
+            </thead>
+            <tbody id="riwayatBody" class="divide-y divide-black/5 dark:divide-white/5">
+              <tr><td colspan="5" class="py-6 text-center text-slate-400">Memuat data...</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
 
@@ -179,31 +181,85 @@
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbylh17wpN4Yl7gidLIuAZhmnfvFFPiGdNFn8krc9Kqanhih8rPfWgp4ZltKTCpRbzBLQg/exec';
 
-    // Inisialisasi tema (default: gelap)
+    let authToken = sessionStorage.getItem('surat_auth_token') || '';
+    let activeUser = sessionStorage.getItem('surat_auth_user') || '';
+
     const htmlEl = document.documentElement;
     const themeLabel = document.getElementById('themeLabel');
-
     function applyTheme(mode) {
-      if (mode === 'light') {
-        htmlEl.classList.remove('dark');
-        themeLabel.innerText = 'Terang';
-      } else {
-        htmlEl.classList.add('dark');
-        themeLabel.innerText = 'Gelap';
-      }
+      if (mode === 'light') { htmlEl.classList.remove('dark'); themeLabel.innerText = 'Terang'; }
+      else { htmlEl.classList.add('dark'); themeLabel.innerText = 'Gelap'; }
       localStorage.setItem('tema_penomoran_surat', mode);
     }
-
-    function toggleTheme() {
-      const isDark = htmlEl.classList.contains('dark');
-      applyTheme(isDark ? 'light' : 'dark');
-    }
-
+    function toggleTheme() { applyTheme(htmlEl.classList.contains('dark') ? 'light' : 'dark'); }
     applyTheme(localStorage.getItem('tema_penomoran_surat') || 'dark');
 
-    // Set tanggal hari ini
     const tglInput = document.getElementById('tanggal');
     tglInput.valueAsDate = new Date();
+
+    function showApp() {
+      document.getElementById('loginBox').classList.add('hidden');
+      document.getElementById('appContent').classList.remove('hidden');
+      document.getElementById('btnLogout').classList.remove('hidden');
+      document.getElementById('userLabel').innerText = activeUser;
+      muatRiwayat();
+    }
+
+    function logout() {
+      authToken = '';
+      activeUser = '';
+      sessionStorage.removeItem('surat_auth_token');
+      sessionStorage.removeItem('surat_auth_user');
+      document.getElementById('appContent').classList.add('hidden');
+      document.getElementById('btnLogout').classList.add('hidden');
+      document.getElementById('loginBox').classList.remove('hidden');
+    }
+
+    if (authToken) showApp();
+
+    const formLogin = document.getElementById('formLogin');
+    const btnLogin = document.getElementById('btnLogin');
+    const loginError = document.getElementById('loginError');
+
+    formLogin.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      loginError.classList.add('hidden');
+      btnLogin.disabled = true;
+      btnLogin.innerText = 'Memeriksa akun...';
+
+      try {
+        const resp = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'login',
+            username: document.getElementById('username').value.trim(),
+            password: document.getElementById('password').value
+          })
+        });
+        const res = await resp.json();
+
+        btnLogin.disabled = false;
+        btnLogin.innerText = 'Masuk';
+
+        if (res.status === 'sukses' && res.token) {
+          authToken = res.token;
+          activeUser = res.user;
+          sessionStorage.setItem('surat_auth_token', authToken);
+          sessionStorage.setItem('surat_auth_user', activeUser);
+          formLogin.reset();
+          showApp();
+        } else {
+          loginError.innerText = res.pesan || 'Login gagal.';
+          loginError.classList.remove('hidden');
+        }
+      } catch (err) {
+        btnLogin.disabled = false;
+        btnLogin.innerText = 'Masuk';
+        loginError.innerText = 'Kesalahan koneksi: ' + err.message;
+        loginError.classList.remove('hidden');
+      }
+    });
 
     const form = document.getElementById('formSurat');
     const btnSubmit = document.getElementById('btnSubmit');
@@ -217,11 +273,12 @@
       e.preventDefault();
       errorBox.classList.add('hidden');
       hasilBox.classList.add('hidden');
-
       btnSubmit.disabled = true;
       btnSubmit.innerText = 'Memproses nomor surat...';
 
-      const formData = {
+      const payload = {
+        action: 'simpan',
+        token: authToken,
         tanggal: tglInput.value,
         kategori: document.getElementById('kategori').value,
         perihal: document.getElementById('perihal').value.trim(),
@@ -229,15 +286,22 @@
       };
 
       try {
-        const response = await fetch(API_URL, {
+        const resp = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(formData)
+          body: JSON.stringify(payload)
         });
-        const res = await response.json();
+        const res = await resp.json();
 
         btnSubmit.disabled = false;
         btnSubmit.innerText = 'Simpan & Ambil Nomor Surat';
+
+        if (res.status === 'unauthorized') {
+          logout();
+          loginError.innerText = res.pesan || 'Sesi berakhir, silakan login ulang.';
+          loginError.classList.remove('hidden');
+          return;
+        }
 
         if (res.status === 'sukses') {
           barisOutput.innerText = res.baris;
@@ -259,8 +323,7 @@
     });
 
     function salinNomor() {
-      const teks = nomorOutput.innerText;
-      navigator.clipboard.writeText(teks).then(() => {
+      navigator.clipboard.writeText(nomorOutput.innerText).then(() => {
         btnSalin.innerText = 'Tersalin!';
         setTimeout(() => { btnSalin.innerText = 'Salin Nomor'; }, 1800);
       });
@@ -274,27 +337,29 @@
     }
 
     function escapeHtml(text) {
-      return String(text || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     async function muatRiwayat() {
       const tbody = document.getElementById('riwayatBody');
       try {
-        const response = await fetch(API_URL + '?action=riwayat&limit=10');
-        const json = await response.json();
-        const rows = json.data || [];
+        const url = `${API_URL}?action=riwayat&limit=10&token=${encodeURIComponent(authToken)}`;
+        const resp = await fetch(url);
+        const json = await resp.json();
 
+        if (json.status === 'unauthorized') {
+          logout();
+          return;
+        }
+
+        const rows = json.data || [];
         if (rows.length === 0) {
-          tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-400 dark:text-[#636366]">Belum ada data surat.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-slate-400">Belum ada data surat.</td></tr>';
           return;
         }
         tbody.innerHTML = rows.map(r => `
           <tr class="hover:bg-black/[0.02] dark:hover:bg-white/[0.03] transition">
-            <td class="py-2.5 pr-3 font-semibold whitespace-nowrap text-[#007AFF] dark:text-[#0A84FF]">${escapeHtml(r.nomor)}</td>
+            <td class="py-2.5 pr-3 font-semibold whitespace-nowrap text-[#0A84FF]">${escapeHtml(r.nomor)}</td>
             <td class="py-2.5 px-3 whitespace-nowrap text-slate-600 dark:text-[#AEAEB2]">${escapeHtml(r.tanggal)}</td>
             <td class="py-2.5 px-3 whitespace-nowrap">${escapeHtml(r.kategori)}</td>
             <td class="py-2.5 px-3 text-slate-700 dark:text-[#D1D1D6]">${escapeHtml(r.perihal)}</td>
@@ -305,8 +370,6 @@
         tbody.innerHTML = '<tr><td colspan="5" class="py-6 text-center text-red-400">Gagal memuat riwayat.</td></tr>';
       }
     }
-
-    muatRiwayat();
   </script>
 </body>
 </html>
