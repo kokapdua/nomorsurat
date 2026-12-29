@@ -54,7 +54,7 @@
       <div>
         <h1 class="text-2xl md:text-3xl font-bold tracking-tight">Penomoran Surat</h1>
         <p class="text-xs md:text-sm text-slate-500 dark:text-[#8E8E93] mt-0.5">
-          NOTIFIKASI <span class="font-semibold text-slate-700 dark:text-[#D1D1D6]">Tahap Uji Coba</span> · Bersama Pasti Bisa
+          Sheet <span class="font-semibold text-slate-700 dark:text-[#D1D1D6]">NO SURAT</span> · Nomor otomatis kolom I7+
         </p>
       </div>
 
@@ -177,8 +177,7 @@
   </div>
 
   <script>
-    // WAJIB: Ganti dengan Web App URL dari Google Apps Script Anda
-    const API_URL = 'TEMPEL_URL_WEB_APP_ANDA_DI_SINI';
+    const API_URL = 'https://script.google.com/macros/s/AKfycbylh17wpN4Yl7gidLIuAZhmnfvFFPiGdNFn8krc9Kqanhih8rPfWgp4ZltKTCpRbzBLQg/exec';
 
     // Inisialisasi tema (default: gelap)
     const htmlEl = document.documentElement;
@@ -230,7 +229,6 @@
       };
 
       try {
-        // Pakai text/plain agar terhindar dari blokir CORS preflight di Apps Script
         const response = await fetch(API_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
